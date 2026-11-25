@@ -1,7 +1,7 @@
 # Draft Artikel Ilmiah - Pertemuan 13
 
 **Status:** draft awal berbasis implementasi dan pengujian fitur.
-**Penulis:** [isi nama mahasiswa]
+**Penulis:** Vena Vanessa Tanjung
 **Konteks:** project KursusKu, aplikasi Laravel untuk pengelolaan kursus.
 
 ## Judul sementara
