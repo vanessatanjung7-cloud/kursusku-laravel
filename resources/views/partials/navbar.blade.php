@@ -1,42 +1,45 @@
-<nav class="navbar navbar-expand-xl bg-dark navbar-dark">
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
     <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">KursusKu</a>
+        <!-- Logo Brand -->
+        <a class="navbar-brand fw-bold text-success" href="{{ route('home') }}">
+            <i class="fas fa-graduation-cap me-1"></i> KursusKu
+        </a>
 
-        <button class="navbar-toggler ms-auto" type="button"
-                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar" aria-expanded="false" aria-label="Buka navigasi">
-            <span aria-hidden="true">&#9776;</span>
+        <!-- Tombol Hamburger untuk Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto">
+        <!-- Daftar Menu Navigasi -->
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav align-items-center">
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('home')]) href="{{ route('home') }}"
-                       @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-bold text-success' : '' }}" href="{{ route('home') }}">Beranda</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('courses.catalog')]) href="{{ route('courses.catalog') }}"
-                       @if (request()->routeIs('courses.catalog')) aria-current="page" @endif>Daftar Kursus</a>
+                    <a class="nav-link {{ request()->routeIs('courses.catalog') ? 'active fw-bold text-success' : '' }}" href="{{ route('courses.catalog') }}">Daftar Kursus</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('courses.index', 'courses.show', 'courses.edit')]) href="{{ route('courses.index') }}"
-                       @if (request()->routeIs('courses.index', 'courses.show', 'courses.edit')) aria-current="page" @endif>Kelola Kursus</a>
+                    <a class="nav-link {{ request()->routeIs('courses.*') && !request()->routeIs('courses.catalog') ? 'active fw-bold text-success' : '' }}" href="{{ route('courses.index') }}">Kelola Kursus</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('courses.create')]) href="{{ route('courses.create') }}"
-                       @if (request()->routeIs('courses.create')) aria-current="page" @endif>Tambah Kursus</a>
+                    <a class="nav-link {{ request()->routeIs('courses.create') ? 'active fw-bold text-success' : '' }}" href="{{ route('courses.create') }}">Tambah Kursus</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('participants.*')]) href="{{ route('participants.index') }}"
-                       @if (request()->routeIs('participants.*')) aria-current="page" @endif>Peserta</a>
+                    <a class="nav-link {{ request()->routeIs('participants.*') ? 'active fw-bold text-success' : '' }}" href="{{ route('participants.index') }}">Peserta</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('enrollments.create')]) href="{{ route('enrollments.create') }}"
-                       @if (request()->routeIs('enrollments.create')) aria-current="page" @endif>Tambah Enrollment</a>
+                    <a class="nav-link {{ request()->routeIs('enrollments.create') ? 'active fw-bold text-success' : '' }}" href="{{ route('enrollments.create') }}">Tambah Enrollment</a>
                 </li>
                 <li class="nav-item">
-                    <a @class(['nav-link', 'active' => request()->routeIs('enrollments.index', 'enrollments.show', 'enrollments.edit')]) href="{{ route('enrollments.index') }}"
-                       @if (request()->routeIs('enrollments.index', 'enrollments.show', 'enrollments.edit')) aria-current="page" @endif>Kelola Enrollment</a>
+                    <a class="nav-link {{ request()->routeIs('enrollments.index') ? 'active fw-bold text-success' : '' }}" href="{{ route('enrollments.index') }}">Kelola Enrollment</a>
+                </li>
+
+                <!-- Menu Login di Samping Kelola Enrollment -->
+                <li class="nav-item ms-lg-2">
+                    <a class="nav-link {{ request()->routeIs('login') ? 'active fw-bold text-success' : '' }}" href="{{ route('login') }}">
+                        <i class="fas fa-sign-in-alt me-1"></i> Login
+                    </a>
                 </li>
             </ul>
         </div>
