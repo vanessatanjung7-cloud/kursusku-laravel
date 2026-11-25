@@ -29,8 +29,8 @@ class NavigationTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('navbar-expand-xl', false)
-            ->assertSee('data-bs-target="#mainNavbar"', false)
+            ->assertSee('navbar-expand-lg', false)
+            ->assertSee('data-bs-target="#navbarNav"', false)
             ->assertSee('Daftar Kursus')
             ->assertSee('href="'.route('courses.catalog').'"', false)
             ->assertSee('href="'.route('courses.index').'"', false)
@@ -77,6 +77,7 @@ class NavigationTest extends TestCase
         $this->get(route('courses.index', ['partial' => 1]))
             ->assertOk()
             ->assertSee('Laravel Dasar')
+            ->assertSee('id="course-results"', false)
             ->assertDontSee('navbar-brand');
     }
 

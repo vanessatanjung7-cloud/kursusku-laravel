@@ -1,0 +1,29 @@
+AI usage log - Praktikum Pertemuan 13
+Tanggal: 25 November 2026
+
+Masalah/prompt
+- Audit dan selesaikan panduan Pertemuan 13 pada project KursusKu; validasi fitur search, filter status, pagination, test matrix, evidence, dan draft artikel sebelum push ke repository yang sama.
+
+Temuan awal
+- PDF dibaca langsung (25 halaman). Controller sudah memiliki q/status, paginate(10), withQueryString, dan cabang partial.
+- View index belum memakai satu partial hasil; data lokal awal belum mencapai 21 Course.
+- Test 5 skenario P13, evidence khusus, dan draft artikel belum tersedia.
+
+Perubahan yang diterima
+- Menambahkan CourseSearchSeeder idempotent dengan 6 Course sample dan status campuran, tanpa mengubah schema/migration.
+- Menjadikan Course index memakai partial `courses._results`, menambahkan empty state yang jelas, info rentang hasil, form GET, dan tombol Reset.
+- Menambahkan feature tests untuk 0 hasil, 1 hasil, >10 hasil, keyword dengan spasi, filter + page 2, GET fallback, partial response, dan idempotensi seeder.
+- Menyusun test matrix, screenshot bukti aplikasi, dan draft artikel dari implementasi serta hasil test aktual.
+
+Saran/keputusan
+- Ajax live search adalah opsional dalam PDF. Dipilih tidak mengaktifkannya; baseline GET tanpa JavaScript tetap sederhana dan dapat diuji. Tidak ada klaim/network evidence Ajax.
+- Tidak mengarang pengukuran performa, hasil studi pengguna, atau publikasi. Artikel menandai batasan karena hanya feature test otomatis dilakukan.
+
+Hasil test aktual final
+- `php artisan test`: 63 passed, 0 failed, 273 assertions (4.49 detik); 8 test CourseSearch menjalankan 39 assertions.
+- `php artisan route:list --name=courses`: 9 route Course. Migration diperiksa; tidak ada schema/migration yang diubah.
+- `php artisan db:seed`: seluruh seed selesai; data akhir lokal 21 Course, 18 Participant, 16 Enrollment.
+- PHP lint dan `git diff --check` dijalankan setelah perbaikan.
+- Screenshot aktual: course-index.png, search-empty.png, search-page2-filter.png, search-spaces.png, course-index-no-js.png.
+- Browser screenshot awal menemukan nama seed WEB-016 stale; `CourseSearchSeeder` diubah ke updateOrCreate, seed lokal dijalankan kembali, dan screenshot search-spaces ditangkap ulang dengan record Web Modern Dasar.
+- Ajax tetap tidak dikerjakan karena opsional; baseline GET dan fallback non-JS diuji. Tidak ada network evidence Ajax atau klaim performa.

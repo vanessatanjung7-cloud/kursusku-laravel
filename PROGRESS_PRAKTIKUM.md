@@ -86,3 +86,22 @@ Pembaruan: 12 November 2026.
 | [x] | Pengujian final | `php artisan test`: 55 passed, 0 failed, 233 assertions menggunakan SQLite in-memory. Test mencakup detail/edit/update/delete, 15 enrollment, dan 15 peserta tambahan idempotent. |
 | [x] | Route, syntax, dan asset | Route resource diperiksa; PHP lint dan `npm.cmd run build` berhasil. Tidak menjalankan `migrate:fresh` atau `db:wipe`. |
 
+## Praktikum Pertemuan 13 - Search, Filter, Pagination, dan Draft Artikel
+
+Pembaruan: 25 November 2026. Panduan PDF 25 halaman dibaca langsung, termasuk checklist akhir dan instruksi evidence.
+
+| Status | Pekerjaan | Verifikasi / catatan |
+|---|---|---|
+| [x] | Search Course dari GET `q` | Mencari `code` atau `name`, memangkas spasi tepi, mempertahankan keyword dalam input. |
+| [x] | Filter status | Hanya `open`, `closed`, `draft` diterapkan; status tidak dikenal diabaikan. |
+| [x] | Pagination 10 item + query string | `paginate(10)->withQueryString()`; test memastikan 10 dari 21 dan parameter `q`/`status` bertahan ke page 2. |
+| [x] | Empty state dan partial results | Empty state HTTP 200 untuk 0 hasil; results dan pagination berada dalam partial `#course-results`; `partial=1` tidak mengembalikan layout. |
+| [x] | Fallback tanpa JavaScript | Form GET diuji otomatis; Edge headless dengan JavaScript dinonaktifkan tetap menampilkan hasil GET. |
+| [x] | Dataset minimal 21 Course | `CourseSearchSeeder` menambah 6 data sample dengan status campuran; idempotent dan tanpa perubahan schema. Data akhir lokal 21 Course. |
+| [x] | Lima skenario wajib | 0 hasil, 1 hasil, >10, keyword spasi, serta filter + page 2 semuanya PASS pada feature test. |
+| [x] | Test matrix dan screenshot | `evidence/meeting-13/test-matrix.md` dan lima screenshot nyata disimpan di folder tersebut. |
+| [x] | Draft artikel awal | Draft berisi judul, masalah/gap, tujuan, metode, hasil terukur, keterbatasan, dan referensi awal; tidak membuat klaim studi/performa yang tidak diuji. |
+| [x] | Pengujian final | `php artisan test`: 63 passed, 0 failed, 273 assertions; 8 test khusus CourseSearch juga lulus. SQLite in-memory. |
+| [x] | Route, migration, syntax | 9 route Course; migration diperiksa dan tidak diubah; PHP lint final dijalankan. |
+| [x] | Ajax opsional | Tidak diaktifkan karena bersifat pengayaan dalam PDF; baseline GET/fallback tetap diuji. |
+
