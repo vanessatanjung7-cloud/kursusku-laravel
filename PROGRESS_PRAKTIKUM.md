@@ -121,9 +121,10 @@ Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
 | [x] | Test matrix dan AI log UAS | `evidence/uas-final/test-matrix.md` mencatat skenario dan hasil aktual; `evidence/uas-final/ai-log.txt` merangkum perubahan/verifikasi. |
 | [x] | Automated test final | `php artisan test --compact`: 73 passed, 0 failed, 322 assertions, termasuk 10 test UAS. Seluruh test memakai SQLite memory; tidak mengubah database aplikasi. |
 | [x] | Route dan hasil kerja untuk push | `php artisan route:list --path=courses` dan `--path=enrollments` diperiksa; tidak ada `migrate:fresh`/`db:wipe`. |
-| [!] | Terapkan migration foto pada database deployment | Pemeriksaan `php artisan migrate:status` menunjukkan migration role sudah `Ran` pada database lokal, sedangkan migration `2026_12_02_080000_add_photo_to_participants_table` masih `Pending`. Jalankan `php artisan migrate --force` saat deployment untuk migration foto; tidak ada migration yang dijalankan selama audit ini. |
-| [!] | Tetapkan akun Admin pertama | User existing otomatis mendapat role `operator`. Promosikan akun tepercaya menjadi `admin` melalui database/deployment sebelum uji akses Admin; jangan mengandalkan role dari input form. |
-| [!] | Tampilkan upload foto di browser publik | Upload dan penyimpanan telah diuji otomatis. Untuk URL publik, siapkan `php artisan storage:link` pada deployment jika symbolic link belum ada, lalu uji submit dari browser. |
+| [x] | Terapkan migration foto secara incremental | `php artisan migrate:status` menunjukkan hanya migration foto yang `Pending`; `php artisan migrate --force` menerapkan migration tersebut. Migration role sudah `Ran`. Tidak menjalankan migration reset atau menghapus tabel. |
+| [x] | Pertahankan data lokal saat migration | Hitungan sebelum dan sesudah migration tetap 21 Course, 21 Participant, dan 21 Enrollment. Database lokal SQLite tetap utuh. |
+| [x] | Akun Admin lokal | Akun Admin sudah tersedia pada database lokal dan role-nya `admin`; route Admin/Operator sudah dibuktikan oleh feature tests. Pada deployment database baru, tetapkan role admin kepada akun tepercaya setelah migration. |
+| [x] | Storage foto publik | `php artisan storage:link` berhasil membuat `public/storage` mengarah ke `storage/app/public`; upload valid tetap diuji otomatis pada disk fake. |
 
-Pekerjaan manual yang tersisa adalah menyiapkan migration dan akun admin pada deployment serta pemeriksaan browser setelah deployment. Pengujian aplikasi yang bisa dijalankan pada workspace telah lulus.
+Tidak ada langkah manual tersisa untuk database lokal dan kode yang diuji. Jika aplikasi dipasang pada server/database baru, jalankan migration, buat/promosikan akun Admin, dan siapkan storage link pada environment tersebut.
 

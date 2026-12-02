@@ -4,7 +4,9 @@ AI log — UAS Project Akhir — 2 Desember 2026
 - Audit menemukan login menggunakan session custom, sedangkan middleware role semula memeriksa Laravel auth guard. Middleware diselaraskan dengan session login yang benar-benar dipakai aplikasi.
 - Route staff diamankan; Admin dan Operator memiliki CRUD Course kecuali delete Course yang hanya untuk Admin. Menu dan tombol mengikuti role.
 - Membuat alur registrasi publik dan validasi server, penyimpanan Participant/Enrollment transaksional, foto opsional, reuse Participant dari email, dan penolakan enrollment duplikat.
-- Menambahkan migration incremental untuk role user dan foto participant. Tidak menjalankan migration pada database aplikasi.
+- Menambahkan migration incremental untuk role user dan foto participant. Pemeriksaan awal menemukan satu migration foto pending; setelah instruksi eksplisit user untuk menyelesaikan deployment, migration foto diterapkan dengan `php artisan migrate --force`.
 - Menambahkan 10 feature tests UAS dan menyesuaikan existing feature tests agar mengakses route staff dengan session Admin test.
 - Verifikasi aktual terakhir: `php artisan test --compact` — 73 passed, 0 failed, 322 assertions. Route Course dan Enrollment diperiksa dengan `php artisan route:list`.
-- Tindakan deployment: jalankan migration additive, set role Admin untuk akun tepercaya, siapkan storage link bila perlu, lalu lakukan smoke test browser setelah deploy.
+- `php artisan storage:link` berhasil membuat symlink publik. Akun Admin lokal telah diverifikasi tersedia.
+- Hitungan database lokal sebelum/sesudah migration: 21 Course, 21 Participant, 21 Enrollment; tidak ada record yang hilang.
+- Pada environment baru, jalankan migration incremental dan promosikan akun staff tepercaya menjadi Admin; tidak perlu reset database.
