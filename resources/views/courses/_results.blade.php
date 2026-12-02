@@ -24,10 +24,12 @@
                                 <div class="d-flex justify-content-end gap-2">
                                     <a href="{{ route('courses.show', $course) }}" class="btn btn-sm btn-outline-primary">Detail</a>
                                     <a href="{{ route('courses.edit', $course) }}" class="btn btn-sm btn-outline-success">Edit</a>
-                                    <form method="POST" action="{{ route('courses.destroy', $course) }}" onsubmit="return confirm('Yakin ingin menghapus kursus ini?')">
-                                        @csrf @method('DELETE')
-                                        <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
-                                    </form>
+                                    @if (session('role') === 'admin')
+                                        <form method="POST" action="{{ route('courses.destroy', $course) }}" onsubmit="return confirm('Yakin ingin menghapus kursus ini?')">
+                                            @csrf @method('DELETE')
+                                            <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>

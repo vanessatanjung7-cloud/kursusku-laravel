@@ -1,0 +1,10 @@
+AI log — UAS Project Akhir — 2 Desember 2026
+
+- Membaca ketentuan pada UAS PROJECT AKHIR 15.docx: role Admin/Operator dengan perbedaan hak CRUD, serta form registrasi Course untuk visitor dengan validasi server, foto Participant, penggunaan kembali email Participant, dan pencegahan enrollment ganda.
+- Audit menemukan login menggunakan session custom, sedangkan middleware role semula memeriksa Laravel auth guard. Middleware diselaraskan dengan session login yang benar-benar dipakai aplikasi.
+- Route staff diamankan; Admin dan Operator memiliki CRUD Course kecuali delete Course yang hanya untuk Admin. Menu dan tombol mengikuti role.
+- Membuat alur registrasi publik dan validasi server, penyimpanan Participant/Enrollment transaksional, foto opsional, reuse Participant dari email, dan penolakan enrollment duplikat.
+- Menambahkan migration incremental untuk role user dan foto participant. Tidak menjalankan migration pada database aplikasi.
+- Menambahkan 10 feature tests UAS dan menyesuaikan existing feature tests agar mengakses route staff dengan session Admin test.
+- Verifikasi aktual terakhir: `php artisan test --compact` — 73 passed, 0 failed, 322 assertions. Route Course dan Enrollment diperiksa dengan `php artisan route:list`.
+- Tindakan deployment: jalankan migration additive, set role Admin untuk akun tepercaya, siapkan storage link bila perlu, lalu lakukan smoke test browser setelah deploy.

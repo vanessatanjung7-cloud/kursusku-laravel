@@ -16,6 +16,12 @@ class EnrollmentCrudTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withSession(['login' => true, 'username' => 'Admin Test', 'role' => 'admin']);
+    }
+
     private function course(array $overrides = []): Course
     {
         return Course::create(array_merge([

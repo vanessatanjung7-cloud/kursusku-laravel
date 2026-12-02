@@ -12,6 +12,12 @@ class CourseSearchTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withSession(['login' => true, 'username' => 'Admin Test', 'role' => 'admin']);
+    }
+
     private function seedSearchCourses(): void
     {
         $this->seed([CourseSeeder::class, CourseSearchSeeder::class]);

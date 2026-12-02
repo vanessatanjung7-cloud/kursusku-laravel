@@ -105,3 +105,25 @@ Pembaruan: 25 November 2026. Panduan PDF 25 halaman dibaca langsung, termasuk ch
 | [x] | Route, migration, syntax | 9 route Course; migration diperiksa dan tidak diubah; PHP lint final dijalankan. |
 | [x] | Ajax opsional | Tidak diaktifkan karena bersifat pengayaan dalam PDF; baseline GET/fallback tetap diuji. |
 
+## UAS Project Akhir — Role Admin/Operator dan Pendaftaran Visitor
+
+Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
+
+| Status | Persyaratan | Verifikasi / catatan |
+|---|---|---|
+| [x] | Role Admin dan Operator | Migration menambah role `admin`/`operator`; login menyimpan role database ke session; middleware `role` melindungi route. Seluruh suite lulus. |
+| [x] | Hak Course CRUD berbeda per role | Admin dan Operator dapat melihat, membuat, dan mengubah Course; hanya Admin dapat menghapus. Route diuji: operator menerima akses baca dan ditolak saat delete; admin berhasil delete. Tampilan menyembunyikan tombol delete dari Operator. |
+| [x] | Proteksi login/role | Pengunjung tanpa login diarahkan ke login; role yang tidak diizinkan mendapat 403; logout menghapus session. |
+| [x] | Form pendaftaran publik | `GET /register-course` tersedia tanpa login, hanya menampilkan Course `open`; submit menyimpan Participant dan Enrollment. |
+| [x] | Validasi server | Course wajib dan harus ada, nama wajib (2–100), email wajib/valid (maks. 120), nomor telepon opsional (maks. 20), foto opsional gambar JPG/JPEG/PNG/WEBP maks. 2 MB. Validasi server diuji, pesan per field ditampilkan. |
+| [x] | Email Participant yang telah ada | Pendaftaran memakai Participant lama dan tidak membuat duplikat; data profil lama tidak ditimpa oleh form visitor. Pendaftaran ke Course yang sama ditolak; ke Course berbeda diterima. |
+| [x] | Foto Participant | Kolom foto nullable ditambahkan lewat migration incremental; upload gambar diuji pada disk public palsu dalam automated test. |
+| [x] | Test matrix dan AI log UAS | `evidence/uas-final/test-matrix.md` mencatat skenario dan hasil aktual; `evidence/uas-final/ai-log.txt` merangkum perubahan/verifikasi. |
+| [x] | Automated test final | `php artisan test --compact`: 73 passed, 0 failed, 322 assertions, termasuk 10 test UAS. Seluruh test memakai SQLite memory; tidak mengubah database aplikasi. |
+| [x] | Route dan hasil kerja untuk push | `php artisan route:list --path=courses` dan `--path=enrollments` diperiksa; tidak ada `migrate:fresh`/`db:wipe`. |
+| [!] | Terapkan migration foto pada database deployment | Pemeriksaan `php artisan migrate:status` menunjukkan migration role sudah `Ran` pada database lokal, sedangkan migration `2026_12_02_080000_add_photo_to_participants_table` masih `Pending`. Jalankan `php artisan migrate --force` saat deployment untuk migration foto; tidak ada migration yang dijalankan selama audit ini. |
+| [!] | Tetapkan akun Admin pertama | User existing otomatis mendapat role `operator`. Promosikan akun tepercaya menjadi `admin` melalui database/deployment sebelum uji akses Admin; jangan mengandalkan role dari input form. |
+| [!] | Tampilkan upload foto di browser publik | Upload dan penyimpanan telah diuji otomatis. Untuk URL publik, siapkan `php artisan storage:link` pada deployment jika symbolic link belum ada, lalu uji submit dari browser. |
+
+Pekerjaan manual yang tersisa adalah menyiapkan migration dan akun admin pada deployment serta pemeriksaan browser setelah deployment. Pengujian aplikasi yang bisa dijalankan pada workspace telah lulus.
+

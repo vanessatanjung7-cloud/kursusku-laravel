@@ -4,6 +4,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ParticipantController;
+use App\Http\Controllers\PublicRegistrationController;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 
 // ==========================================
-// RUTE BAWAAN PROJECT KURSUSKU
+// RUTE BAWAAN & PUBLIK (VISITOR TANPA LOGIN)
 // ==========================================
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -37,43 +38,64 @@ Route::post('/pendaftaran/preview', function (Request $request) {
         ->withInput();
 })->name('enrollments.preview');
 
+// Rute Pendaftaran Publik Visitor (Sesuai Ketentuan Tugas)
+Route::get('/register-course', [PublicRegistrationController::class, 'create'])->name('public.register');
+Route::post('/register-course', [PublicRegistrationController::class, 'store'])->name('public.store');
+
 Route::get('/courses/catalog', [CourseController::class, 'catalog'])
     ->name('courses.catalog');
 Route::get('/courses/{course}/availability', [CourseController::class, 'availability'])
     ->name('courses.availability');
 
-Route::resource('courses', CourseController::class);
-Route::resource('participants', ParticipantController::class)->only(['index']);
-Route::resource('enrollments', EnrollmentController::class)
-    ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
+
+// ==========================================
+// RUTE DENGAN HAK AKSES (CUSTOM SESSION CHECK)
+// ==========================================
+Route::middleware('role:admin,operator')->group(function () {
+    Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+    Route::get('/courses/create', [CourseController::class, 'create'])->name('courses.create');
+    Route::post('/courses', [CourseController::class, 'store'])->name('courses.store');
+    Route::get('/courses/{course}/edit', [CourseController::class, 'edit'])->name('courses.edit');
+    Route::put('/courses/{course}', [CourseController::class, 'update'])->name('courses.update');
+    Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+    Route::get('/participants', [ParticipantController::class, 'index'])->name('participants.index');
+
+    Route::resource('enrollments', EnrollmentController::class)
+        ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
+});
+
+// Penghapusan course dibatasi khusus untuk admin.
+Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
+    ->middleware('role:admin')
+    ->name('courses.destroy');
 
 
 // ==========================================
 // RUTE LOGIN & PROFIL (KURSUSKU UI/UX)
 // ==========================================
-
-// Tampilkan halaman login
 Route::get('/login', function () {
     return view('login');
 })->name('login');
 
-// Proses autentikasi login
 Route::post('/login', function (Request $request) {
-    $loginInput = $request->input('email');
-    $password = $request->input('password');
+    $credentials = $request->validate([
+        'email' => ['required', 'string', 'max:255'],
+        'password' => ['required', 'string'],
+    ]);
+    $loginInput = $credentials['email'];
+    $password = $credentials['password'];
 
-    // Cari user berdasarkan email atau nama/username
     $user = DB::table('users')
         ->where('email', $loginInput)
         ->orWhere('name', $loginInput)
         ->first();
 
     if ($user && Hash::check($password, $user->password)) {
-        // Set session login
+        $request->session()->regenerate();
         session([
-            'login' => true,
+            'login'    => true,
             'username' => $user->name ?? $user->email,
-            'role' => 'admin'
+            'role'     => $user->role ?? 'operator'
         ]);
         return redirect()->route('profil');
     }
@@ -81,7 +103,6 @@ Route::post('/login', function (Request $request) {
     return back()->with('error', 'Email atau Password salah!')->withInput();
 })->name('login.proses');
 
-// Tampilkan halaman profil setelah login
 Route::get('/profil', function () {
     if (!session('login')) {
         return redirect()->route('login');
@@ -89,8 +110,8 @@ Route::get('/profil', function () {
     return view('profil');
 })->name('profil');
 
-// Proses logout
 Route::post('/logout', function () {
-    session()->flush();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
     return redirect()->route('login');
 })->name('logout');

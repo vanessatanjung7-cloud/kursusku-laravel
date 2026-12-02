@@ -15,7 +15,15 @@
 <div class="card shadow-sm border-0">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-            <thead class="table-light"><tr><th>Nama</th><th>Email</th><th>Telepon</th><th>Jumlah Enrollment</th><th>Aksi</th></tr></thead>
+            <thead class="table-light">
+                <tr>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Telepon</th>
+                    <th>Jumlah Enrollment</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
             <tbody>
                 @forelse ($participants as $participant)
                     <tr>
@@ -23,10 +31,14 @@
                         <td>{{ $participant->email }}</td>
                         <td>{{ $participant->phone ?: '—' }}</td>
                         <td>{{ $participant->enrollments_count }}</td>
-                        <td><a href="{{ route('enrollments.create', ['participant_id' => $participant->id]) }}" class="btn btn-sm btn-outline-success">Daftarkan ke Kursus</a></td>
+                        <td>
+                            <a href="{{ route('enrollments.create', ['participant_id' => $participant->id]) }}" class="btn btn-sm btn-outline-success">Daftarkan ke Kursus</a>
+                        </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="text-center text-secondary py-5">Belum ada peserta. Jalankan seeder peserta atau tambahkan dari database.</td></tr>
+                    <tr>
+                        <td colspan="5" class="text-center text-secondary py-5">Belum ada peserta. Jalankan seeder peserta atau tambahkan dari database.</td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
