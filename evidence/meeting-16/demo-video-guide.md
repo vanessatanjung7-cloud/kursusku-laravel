@@ -1,4 +1,4 @@
-# Panduan Video Demonstrasi UAS 16 (maksimal 5 menit)
+# Panduan Video Demonstrasi Pertemuan 16 (maksimal 5 menit)
 
 Perekaman video asli masih perlu dilakukan pada browser. Pastikan login sebagai Admin sebelum mulai. Gunakan Windows Snipping Tool Screen Recording, Game Bar, OBS, atau perekam layar lain; simpan hasil sebagai MP4 dengan durasi di bawah 5 menit.
 
@@ -15,4 +15,4 @@ Urutan demonstrasi yang disarankan:
 | 03:45–04:25 | Tunjukkan Dashboard berubah setelah data uji ditambah/dihapus; hapus kembali data uji bila aman. |
 | 04:25–04:45 | Login sebagai Operator jika waktu cukup, lakukan satu aksi, lalu tunjukkan nama/role Operator pada audit log. |
 
-Gunakan data uji yang aman. Jangan menampilkan password, `.env`, token, atau data pribadi yang tidak diperlukan. Video belum tersedia di repository; setelah merekam, simpan di `evidence/uas-16/uas16-demo.mp4` dan push file tersebut.
+Gunakan data uji yang aman. Jangan menampilkan password, `.env`, token, atau data pribadi yang tidak diperlukan. Video belum tersedia di repository; setelah merekam, simpan di `evidence/meeting-16/meeting-16-demo.mp4` dan push file tersebut.

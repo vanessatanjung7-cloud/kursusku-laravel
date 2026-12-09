@@ -1,4 +1,4 @@
-AI log — UAS Project Akhir — 2 Desember 2026
+AI log — Pertemuan 15 (UAS Project Akhir) — 2 Desember 2026
 
 - Membaca ketentuan pada UAS PROJECT AKHIR 15.docx: role Admin/Operator dengan perbedaan hak CRUD, serta form registrasi Course untuk visitor dengan validasi server, foto Participant, penggunaan kembali email Participant, dan pencegahan enrollment ganda.
 - Audit menemukan login menggunakan session custom, sedangkan middleware role semula memeriksa Laravel auth guard. Middleware diselaraskan dengan session login yang benar-benar dipakai aplikasi.

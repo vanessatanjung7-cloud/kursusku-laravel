@@ -1,4 +1,4 @@
-# Test Matrix — UAS Project Akhir 16
+# Test Matrix — Pertemuan 16 (UAS Project Akhir)
 
 Tanggal: 9 Desember 2026. Perintah final: `php artisan test --compact`.
 Database feature test memakai SQLite `:memory:`; migrasi database aplikasi lokal hanya menambahkan tabel audit log.

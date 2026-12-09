@@ -105,7 +105,7 @@ Pembaruan: 25 November 2026. Panduan PDF 25 halaman dibaca langsung, termasuk ch
 | [x] | Route, migration, syntax | 9 route Course; migration diperiksa dan tidak diubah; PHP lint final dijalankan. |
 | [x] | Ajax opsional | Tidak diaktifkan karena bersifat pengayaan dalam PDF; baseline GET/fallback tetap diuji. |
 
-## UAS Project Akhir — Role Admin/Operator dan Pendaftaran Visitor
+## Pertemuan 15 — UAS Project Akhir: Role Admin/Operator dan Pendaftaran Visitor
 
 Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
 
@@ -118,7 +118,7 @@ Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
 | [x] | Validasi server | Course wajib dan harus ada, nama wajib (2–100), email wajib/valid (maks. 120), nomor telepon opsional (maks. 20), foto opsional gambar JPG/JPEG/PNG/WEBP maks. 2 MB. Validasi server diuji, pesan per field ditampilkan. |
 | [x] | Email Participant yang telah ada | Pendaftaran memakai Participant lama dan tidak membuat duplikat; data profil lama tidak ditimpa oleh form visitor. Pendaftaran ke Course yang sama ditolak; ke Course berbeda diterima. |
 | [x] | Foto Participant | Kolom foto nullable ditambahkan lewat migration incremental; upload gambar diuji pada disk public palsu dalam automated test. |
-| [x] | Test matrix dan AI log UAS | `evidence/uas-final/test-matrix.md` mencatat skenario dan hasil aktual; `evidence/uas-final/ai-log.txt` merangkum perubahan/verifikasi. |
+| [x] | Test matrix dan AI log UAS | `evidence/meeting-15/test-matrix.md` mencatat skenario dan hasil aktual; `evidence/meeting-15/ai-log.txt` merangkum perubahan/verifikasi. |
 | [x] | Automated test final | `php artisan test --compact`: 73 passed, 0 failed, 322 assertions, termasuk 10 test UAS. Seluruh test memakai SQLite memory; tidak mengubah database aplikasi. |
 | [x] | Route dan hasil kerja untuk push | `php artisan route:list --path=courses` dan `--path=enrollments` diperiksa; tidak ada `migrate:fresh`/`db:wipe`. |
 | [x] | Terapkan migration foto secara incremental | `php artisan migrate:status` menunjukkan hanya migration foto yang `Pending`; `php artisan migrate --force` menerapkan migration tersebut. Migration role sudah `Ran`. Tidak menjalankan migration reset atau menghapus tabel. |
@@ -128,7 +128,7 @@ Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
 
 Tidak ada langkah manual tersisa untuk database lokal dan kode yang diuji. Jika aplikasi dipasang pada server/database baru, jalankan migration, buat/promosikan akun Admin, dan siapkan storage link pada environment tersebut.
 
-## UAS Project Akhir 16 — Audit Log, Export, dan Analytics
+## Pertemuan 16 — UAS Project Akhir: Audit Log, Export, dan Analytics
 
 Pembaruan: 9 Desember 2026. Acuan: `UAS PROJECT AKHIR 16.pdf`.
 
@@ -147,7 +147,7 @@ Pembaruan: 9 Desember 2026. Acuan: `UAS PROJECT AKHIR 16.pdf`.
 | [x] | Grafik Trend Enrollment | Grafik garis SVG menggunakan agregasi database per bulan selama enam bulan terakhir. Kedua grafik mempunyai tujuan analisis berbeda dan berubah setelah data berubah. |
 | [x] | Migration audit dan database lokal | `2026_12_09_000000_create_activity_logs_table` diterapkan secara additive. Tidak menjalankan `migrate:fresh`/`db:wipe`. |
 | [x] | Semua automated test | `php artisan test --compact`: 87 passed, 0 failed, 415 assertions; termasuk test audit, export, filter, izin, serta KPI/grafik dinamis. |
-| [!] | Video demonstrasi maksimal 5 menit | Belum dibuat. Edge tersedia tetapi tool perekaman video dan browser automation tidak terpasang; saya tidak membuat video tiruan. Panduan demonstrasi dan langkah rekam manual ada di `evidence/uas-16/demo-video-guide.md`. |
+| [!] | Video demonstrasi maksimal 5 menit | Belum dibuat. Edge tersedia tetapi tool perekaman video dan browser automation tidak terpasang; saya tidak membuat video tiruan. Panduan demonstrasi dan langkah rekam manual ada di `evidence/meeting-16/demo-video-guide.md`. |
 | [x] | GitHub | Periksa origin/status dan push commit UAS 16 ke `main`; tidak memasukkan `.env`, `vendor`, atau `node_modules`. |
 
 Fitur kode dan pengujian lokal sudah selesai. **Pengumpulan sesuai PDF masih memerlukan video demonstrasi asli** yang direkam melalui browser.

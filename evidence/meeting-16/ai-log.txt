@@ -1,4 +1,4 @@
-AI log — UAS Project Akhir 16 — 9 Desember 2026
+AI log — Pertemuan 16 (UAS Project Akhir) — 9 Desember 2026
 
 - Membaca PDF UAS Project Akhir 16 menggunakan `pdftotext` dari Git for Windows. Persyaratan yang dibaca: audit CREATE/UPDATE/DELETE tiga modul, export CSV/PDF terfilter, tiga KPI tambahan, dua grafik analitik, push GitHub, dan video demonstrasi maksimal lima menit.
 - Arsitektur diperiksa: Laravel 12, Eloquent, SQLite, Bootstrap 5, session login role admin/operator. `composer.json` dan `package.json` tidak memiliki library chart atau PDF.
