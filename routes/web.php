@@ -5,6 +5,9 @@ use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\PublicRegistrationController;
+use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\ReportExportController;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -58,10 +61,26 @@ Route::middleware('role:admin,operator')->group(function () {
     Route::get('/courses/{course}/edit', [CourseController::class, 'edit'])->name('courses.edit');
     Route::put('/courses/{course}', [CourseController::class, 'update'])->name('courses.update');
     Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
-    Route::get('/participants', [ParticipantController::class, 'index'])->name('participants.index');
+    Route::resource('participants', ParticipantController::class)
+        ->except(['destroy']);
+    Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])->name('participants.destroy');
 
     Route::resource('enrollments', EnrollmentController::class)
         ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']);
+});
+
+Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AnalyticsController::class, 'index'])->name('dashboard');
+    Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
+});
+
+Route::middleware('role:admin,operator')->prefix('reports')->name('reports.')->group(function () {
+    Route::get('/courses.csv', [ReportExportController::class, 'coursesCsv'])->name('courses.csv');
+    Route::get('/courses.pdf', [ReportExportController::class, 'coursesPdf'])->name('courses.pdf');
+    Route::get('/participants.csv', [ReportExportController::class, 'participantsCsv'])->name('participants.csv');
+    Route::get('/participants.pdf', [ReportExportController::class, 'participantsPdf'])->name('participants.pdf');
+    Route::get('/enrollments.csv', [ReportExportController::class, 'enrollmentsCsv'])->name('enrollments.csv');
+    Route::get('/enrollments.pdf', [ReportExportController::class, 'enrollmentsPdf'])->name('enrollments.pdf');
 });
 
 // Penghapusan course dibatasi khusus untuk admin.

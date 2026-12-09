@@ -128,3 +128,27 @@ Pembaruan: 2 Desember 2026. Acuan: `UAS PROJECT AKHIR 15.docx`.
 
 Tidak ada langkah manual tersisa untuk database lokal dan kode yang diuji. Jika aplikasi dipasang pada server/database baru, jalankan migration, buat/promosikan akun Admin, dan siapkan storage link pada environment tersebut.
 
+## UAS Project Akhir 16 — Audit Log, Export, dan Analytics
+
+Pembaruan: 9 Desember 2026. Acuan: `UAS PROJECT AKHIR 16.pdf`.
+
+| Status | Persyaratan | Verifikasi / catatan |
+|---|---|---|
+| [x] | Audit CREATE/UPDATE/DELETE Course | Dicatat dari controller setelah aksi berhasil; test CREATE, UPDATE, dan DELETE lulus. Penghapusan Course yang menghapus Enrollment berantai juga mencatat setiap Enrollment terdampak. |
+| [x] | Audit CREATE/UPDATE/DELETE Participant | CRUD Participant tersedia dan setiap aksi mencatat user, role, action, module, record ID, deskripsi, timestamp, dan IP. Test CREATE/UPDATE/DELETE lulus. |
+| [x] | Audit CREATE/UPDATE/DELETE Enrollment | Ketiga aksi dicatat satu kali; test memastikan total dan action yang tersimpan. |
+| [x] | Nama dan role Admin/Operator | Diambil dari session staf terverifikasi; test membuktikan nama Operator dan role `operator` masuk log. Visitor publik tidak dicatat sebagai staff. |
+| [x] | Halaman/filter Audit Log | `/admin/activity-logs` hanya untuk Admin; filter action, module, user, tanggal dari/sampai, pagination, dan tombol Reset tersedia serta diuji. |
+| [x] | Export CSV Course, Participant, Enrollment | Endpoint unduh tersedia dan menggunakan query filter yang sama dengan halaman terkait. Tes memverifikasi hasil termasuk record sesuai filter dan mengecualikan data lain. |
+| [x] | Export PDF Course, Participant, Enrollment | PDF 1.4 dibuat tanpa dependensi eksternal, mengikuti filter yang sama. Feature test memeriksa header, isi terfilter, dan penanda EOF; sample PDF dibuka dengan `pdftotext` dan teks terbaca. |
+| [x] | Filter report halaman | Course: pencarian, status, rentang tanggal mulai. Participant: pencarian, rentang tanggal dibuat. Enrollment: pencarian peserta/course, status, course, tanggal dibuat. Filter/reset ditampilkan di halaman. |
+| [x] | Dashboard analitik Admin | `/admin/dashboard`, akses Admin saja. Enam KPI dibaca dari query database, termasuk jumlah course, course open, participant, enrollment, enrollment bulan berjalan, dan completed. |
+| [x] | Grafik Enrollment per Course | Grafik batang SVG dari hitungan relasi database; mengurutkan delapan Course teratas dan membandingkan jumlah enrollment. |
+| [x] | Grafik Trend Enrollment | Grafik garis SVG menggunakan agregasi database per bulan selama enam bulan terakhir. Kedua grafik mempunyai tujuan analisis berbeda dan berubah setelah data berubah. |
+| [x] | Migration audit dan database lokal | `2026_12_09_000000_create_activity_logs_table` diterapkan secara additive. Tidak menjalankan `migrate:fresh`/`db:wipe`. |
+| [x] | Semua automated test | `php artisan test --compact`: 87 passed, 0 failed, 415 assertions; termasuk test audit, export, filter, izin, serta KPI/grafik dinamis. |
+| [!] | Video demonstrasi maksimal 5 menit | Belum dibuat. Edge tersedia tetapi tool perekaman video dan browser automation tidak terpasang; saya tidak membuat video tiruan. Panduan demonstrasi dan langkah rekam manual ada di `evidence/uas-16/demo-video-guide.md`. |
+| [x] | GitHub | Periksa origin/status dan push commit UAS 16 ke `main`; tidak memasukkan `.env`, `vendor`, atau `node_modules`. |
+
+Fitur kode dan pengujian lokal sudah selesai. **Pengumpulan sesuai PDF masih memerlukan video demonstrasi asli** yang direkam melalui browser.
+

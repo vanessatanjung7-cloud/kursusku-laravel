@@ -8,8 +8,17 @@
         <h1 class="h2 mb-1">Kelola Enrollment</h1>
         <p class="text-secondary mb-0">Lihat, tambah, edit, atau hapus pendaftaran peserta ke kursus.</p>
     </div>
-    <a href="{{ route('enrollments.create') }}" class="btn btn-success">Tambah Enrollment</a>
+    <div class="d-flex flex-wrap gap-2"><a href="{{ route('reports.enrollments.csv', request()->query()) }}" class="btn btn-outline-primary">Export CSV</a><a href="{{ route('reports.enrollments.pdf', request()->query()) }}" class="btn btn-outline-danger">Export PDF</a><a href="{{ route('enrollments.create') }}" class="btn btn-success">Tambah Enrollment</a></div>
 </div>
+
+<form method="GET" action="{{ route('enrollments.index') }}" class="card card-body mb-3"><div class="row g-2 align-items-end">
+    <div class="col-md-3"><label class="form-label" for="q">Cari participant/course</label><input class="form-control" name="q" id="q" value="{{ $filters['q'] ?? '' }}"></div>
+    <div class="col-md-2"><label class="form-label" for="status">Status</label><select class="form-select" name="status" id="status"><option value="">Semua</option>@foreach(['registered', 'completed', 'cancelled'] as $status)<option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>@endforeach</select></div>
+    <div class="col-md-2"><label class="form-label" for="course_id">Course</label><select class="form-select" name="course_id" id="course_id"><option value="">Semua Course</option>@foreach($courses as $course)<option value="{{ $course->id }}" @selected((string)($filters['course_id'] ?? '') === (string)$course->id)>{{ $course->name }}</option>@endforeach</select></div>
+    <div class="col-md-2"><label class="form-label" for="date_from">Dari</label><input class="form-control" type="date" name="date_from" id="date_from" value="{{ $filters['date_from'] ?? '' }}"></div>
+    <div class="col-md-2"><label class="form-label" for="date_to">Sampai</label><input class="form-control" type="date" name="date_to" id="date_to" value="{{ $filters['date_to'] ?? '' }}"></div>
+    <div class="col-auto d-flex gap-2"><button class="btn btn-outline-success">Filter</button><a href="{{ route('enrollments.index') }}" class="btn btn-outline-secondary">Reset</a></div>
+</div></form>
 
 <div class="card shadow-sm border-0">
     <div class="table-responsive">
@@ -44,5 +53,6 @@
             </tbody>
         </table>
     </div>
+    <div class="card-footer">{{ $enrollments->links() }}</div>
 </div>
 @endsection

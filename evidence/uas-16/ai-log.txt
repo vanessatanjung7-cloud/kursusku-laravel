@@ -1,0 +1,13 @@
+AI log — UAS Project Akhir 16 — 9 Desember 2026
+
+- Membaca PDF UAS Project Akhir 16 menggunakan `pdftotext` dari Git for Windows. Persyaratan yang dibaca: audit CREATE/UPDATE/DELETE tiga modul, export CSV/PDF terfilter, tiga KPI tambahan, dua grafik analitik, push GitHub, dan video demonstrasi maksimal lima menit.
+- Arsitektur diperiksa: Laravel 12, Eloquent, SQLite, Bootstrap 5, session login role admin/operator. `composer.json` dan `package.json` tidak memiliki library chart atau PDF.
+- Membuat ActivityLog, migration dan ActivityLogger. Controller mencatat mutation sukses; aksi cascade mencatat Enrollment terdampak. Admin/Operator metadata diambil dari session login.
+- Menambahkan CRUD Participant yang sebelumnya belum tersedia sehingga skenario edit Participant dapat dilakukan di UI dan route.
+- Menambahkan halaman Audit Log dengan filter action/module/user/rentang tanggal.
+- Menyatukan query filter Course/Participant/Enrollment untuk halaman dan enam endpoint export. CSV ditulis dengan UTF-8 BOM. PDF 1.4 dihasilkan oleh service lokal ringan, tanpa dependency composer.
+- Menambahkan dashboard Admin dengan enam KPI dari query database, grafik batang enrollment per Course dan grafik garis tren enam bulan dalam SVG.
+- Menambahkan 16 skenario test UAS 16. Verifikasi final: `php artisan test --compact` — 87 passed, 0 failed, 415 assertions.
+- Sample PDF dari generator diverifikasi menggunakan `pdftotext`; isi dapat diekstrak dan signature/EOF telah diuji oleh feature test.
+- Migration `2026_12_09_000000_create_activity_logs_table` dijalankan secara additive; tidak menjalankan reset database.
+- Video demo tidak dibuat karena environment memiliki Edge tetapi tidak tersedia tool screen recording, ffmpeg/OBS, atau browser automation. Tidak membuat video palsu; panduan demo manual disimpan di `demo-video-guide.md`.

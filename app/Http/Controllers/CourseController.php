@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
+use App\Services\ActivityLogger;
+use App\Services\ReportQueries;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,30 +27,17 @@ class CourseController extends Controller
 
     public function index(Request $request): View
     {
-        $search = trim((string) $request->query('q'));
-        $status = trim((string) $request->query('status'));
-        $allowedStatuses = ['open', 'closed', 'draft'];
-
-        $courses = Course::query()
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('code', 'like', "%{$search}%")
-                        ->orWhere('name', 'like', "%{$search}%");
-                });
-            })
-            ->when(
-                in_array($status, $allowedStatuses, true),
-                fn ($query) => $query->where('status', $status)
-            )
-            ->orderBy('name')
-            ->paginate(10)
-            ->withQueryString();
+        $courses = app(ReportQueries::class)->courses($request)->paginate(10)->withQueryString();
+        $search = (string) $request->query('q', '');
+        $status = (string) $request->query('status', '');
+        $dateFrom = (string) $request->query('date_from', '');
+        $dateTo = (string) $request->query('date_to', '');
 
         if ($request->boolean('partial')) {
             return view('courses._results', compact('courses'));
         }
 
-        return view('courses.index', compact('courses', 'search', 'status'));
+        return view('courses.index', compact('courses', 'search', 'status', 'dateFrom', 'dateTo'));
     }
 
     public function create(): View
@@ -56,9 +45,10 @@ class CourseController extends Controller
         return view('courses.create');
     }
 
-    public function store(StoreCourseRequest $request): RedirectResponse
+    public function store(StoreCourseRequest $request, ActivityLogger $logger): RedirectResponse
     {
-        Course::create($request->validated());
+        $course = Course::create($request->validated());
+        $logger->record('CREATE', 'Course', $course, "Menambahkan Course {$course->name} ({$course->code})");
 
         return to_route('courses.index')
             ->with('success', 'Kursus berhasil ditambahkan.');
@@ -74,17 +64,23 @@ class CourseController extends Controller
         return view('courses.edit', compact('course'));
     }
 
-    public function update(UpdateCourseRequest $request, Course $course): RedirectResponse
+    public function update(UpdateCourseRequest $request, Course $course, ActivityLogger $logger): RedirectResponse
     {
         $course->update($request->validated());
+        $logger->record('UPDATE', 'Course', $course, "Mengubah Course {$course->name} ({$course->code})");
 
         return to_route('courses.show', $course)
             ->with('success', 'Kursus berhasil diperbarui.');
     }
 
-    public function destroy(Course $course): RedirectResponse
+    public function destroy(Course $course, ActivityLogger $logger): RedirectResponse
     {
+        foreach ($course->enrollments()->with('participant')->get() as $enrollment) {
+            $logger->record('DELETE', 'Enrollment', $enrollment, "Menghapus enrollment {$enrollment->participant->name} dari Course {$course->name} karena Course dihapus");
+        }
+        $name = $course->name;
         $course->delete();
+        $logger->record('DELETE', 'Course', $course, "Menghapus Course {$name} ({$course->code})");
 
         return to_route('courses.index')
             ->with('success', 'Kursus berhasil dihapus.');

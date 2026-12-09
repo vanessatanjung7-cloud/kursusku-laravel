@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Participant;
+use App\Services\ActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,13 +13,18 @@ use Illuminate\View\View;
 
 class EnrollmentController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $enrollments = Enrollment::with(['participant', 'course'])
-            ->latest()
-            ->get();
+        $enrollments = app(\App\Services\ReportQueries::class)->enrollments($request)
+            ->paginate(15)
+            ->withQueryString();
+        $courses = Course::query()->orderBy('name')->get(['id', 'name']);
 
-        return view('enrollments.index', compact('enrollments'));
+        return view('enrollments.index', [
+            'enrollments' => $enrollments,
+            'courses' => $courses,
+            'filters' => $request->only(['q', 'status', 'course_id', 'date_from', 'date_to']),
+        ]);
     }
 
     public function show(Enrollment $enrollment): View
@@ -53,18 +59,19 @@ class EnrollmentController extends Controller
         return view('enrollments.create', compact('participants', 'courses', 'selectedParticipantId', 'selectedCourseId'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, ActivityLogger $logger): RedirectResponse
     {
         $data = $this->validatedData($request);
 
         $data['status'] = 'registered';
-        Enrollment::create($data);
+        $enrollment = Enrollment::create($data)->load(['participant', 'course']);
+        $logger->record('CREATE', 'Enrollment', $enrollment, "Mendaftarkan {$enrollment->participant->name} ke Course {$enrollment->course->name}");
 
         return to_route('enrollments.index')
             ->with('success', 'Enrollment berhasil disimpan.');
     }
 
-    public function update(Request $request, Enrollment $enrollment): RedirectResponse
+    public function update(Request $request, Enrollment $enrollment, ActivityLogger $logger): RedirectResponse
     {
         $data = $this->validatedData($request, $enrollment);
         $data['status'] = $request->validate([
@@ -72,14 +79,19 @@ class EnrollmentController extends Controller
         ])['status'];
 
         $enrollment->update($data);
+        $enrollment->load(['participant', 'course']);
+        $logger->record('UPDATE', 'Enrollment', $enrollment, "Mengubah enrollment {$enrollment->participant->name} pada Course {$enrollment->course->name}");
 
         return to_route('enrollments.show', $enrollment)
             ->with('success', 'Enrollment berhasil diperbarui.');
     }
 
-    public function destroy(Enrollment $enrollment): RedirectResponse
+    public function destroy(Enrollment $enrollment, ActivityLogger $logger): RedirectResponse
     {
+        $enrollment->load(['participant', 'course']);
+        $description = "Menghapus enrollment {$enrollment->participant->name} dari Course {$enrollment->course->name}";
         $enrollment->delete();
+        $logger->record('DELETE', 'Enrollment', $enrollment, $description);
 
         return to_route('enrollments.index')
             ->with('success', 'Enrollment berhasil dihapus.');

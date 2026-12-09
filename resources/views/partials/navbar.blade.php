@@ -28,6 +28,10 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('participants.*') ? 'active fw-bold text-success' : '' }}" href="{{ route('participants.index') }}">Peserta</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('enrollments.create') }}">Tambah Enrollment</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('enrollments.index') ? 'active fw-bold text-success' : '' }}" href="{{ route('enrollments.index') }}">Kelola Enrollment</a></li>
+                    @if (session('role') === 'admin')
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-bold text-success' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard Analitik</a></li>
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('admin.activity-logs.*') ? 'active fw-bold text-success' : '' }}" href="{{ route('admin.activity-logs.index') }}">Audit Log</a></li>
+                    @endif
                     <li class="nav-item ms-lg-2"><span class="nav-link">{{ session('username') }} ({{ ucfirst(session('role')) }})</span></li>
                     <li class="nav-item"><form action="{{ route('logout') }}" method="POST" class="m-0">@csrf<button class="btn btn-outline-danger btn-sm" type="submit">Logout</button></form></li>
                 @else
