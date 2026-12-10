@@ -1,3 +1,5 @@
+https://github.com/vanessatanjung7-cloud/kursusku-laravel/releases/download/meeting-16-demo/Dashboard.Analitik.-.KursusKu.dan.1.halaman.lainnya.-.Pribadi.-.Microsoft.Edge.2026-12-09.19-57-22.mp4
+
 # Panduan Video Demonstrasi Pertemuan 16 (maksimal 5 menit)
 
 Perekaman video asli masih perlu dilakukan pada browser. Pastikan login sebagai Admin sebelum mulai. Gunakan Windows Snipping Tool Screen Recording, Game Bar, OBS, atau perekam layar lain; simpan hasil sebagai MP4 dengan durasi di bawah 5 menit.
